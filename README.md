@@ -29,6 +29,7 @@ CSER (compression-induced semantic error rate) is the share of sentences the ful
 | `outputs/` | Every translation of every run, with contrast scores and a summary |
 | `judgments/` | Human judgments of the translations, the second rater's sample and one correction |
 | `results/paired_differences.csv` | Every paired CSER difference per seed, with its 95% family-cluster bootstrap interval and exact McNemar p-value |
+| `results/posthoc_differences.csv` | The same for two analyses added later. `margins_kept`: the share of margins kept, on the 45 of 48 test contrasts that the full model ranks correctly. `any_meaning_error`: all meaning errors, each method against GPTQ |
 | `maq/` | Code for quantization, calibration, GPTQ and evaluation |
 | `configs/`, `tests/` | Settings for each bit width, and tests |
 | `analysis/results.py` | Recomputes the main results from the files above |
