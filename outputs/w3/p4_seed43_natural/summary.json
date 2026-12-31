@@ -1,0 +1,654 @@
+{
+  "variant": "p4",
+  "seed": 43,
+  "split": "natural",
+  "config": {
+    "model_id": "facebook/nllb-200-distilled-600M",
+    "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "src_lang": "eng_Latn",
+    "tgt_lang": "ben_Beng",
+    "split_seed": 42,
+    "train_fraction": 0.7,
+    "dev_fraction": 0.15,
+    "groups": [
+      "polarity",
+      "time"
+    ],
+    "target_contrasts": {
+      "train": 64,
+      "dev": 24,
+      "test": 48
+    },
+    "review_multiplier": 3,
+    "group_size": 128,
+    "max_source_tokens": 96,
+    "max_target_tokens": 96,
+    "max_new_tokens": 96,
+    "num_beams": 1,
+    "steps": 80,
+    "learning_rate": 0.002,
+    "top_k": 32,
+    "semantic_weight": 1.0,
+    "contrast_weight": 0.1,
+    "retention": 0.8,
+    "minimum_margin": 0.02,
+    "gradient_checkpointing": true,
+    "training_seed": 42,
+    "context_microbatch_size": 1,
+    "resume_inference": true,
+    "save_every": 5,
+    "weight_bits": 3
+  },
+  "resolved_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "data_sha256": "f87f28cc2b1cb302b76dcde36b21213c42512fc71d914a53b717c8f05afe1fb8",
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "numpy": "2.5.3",
+    "safetensors": "0.8.0",
+    "sacrebleu": "2.6.0",
+    "sentencepiece": "0.2.2"
+  },
+  "device": "cuda:0",
+  "dtype": "torch.float16",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "automatic_metrics": {
+    "chrf_plus_plus": 45.79561284676438,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "items": 80,
+    "cap_reached": 2
+  },
+  "performance": {
+    "resident_tensor_bytes": 711372800,
+    "total_seconds": 15.979482973976701,
+    "mean_sentence_seconds": 0.19974353717470877,
+    "lexical_tokens_per_second": 123.47082838744647,
+    "peak_cuda_allocated_bytes": 748658176,
+    "peak_cuda_reserved_bytes": 767557632,
+    "batch_size": 1,
+    "warmup_sentences": 2,
+    "timing": "tokenization, generation, and device synchronization"
+  },
+  "pair_ranking_accuracy": null,
+  "calibration": {
+    "seconds": 79.01405554599478,
+    "steps": 80,
+    "scoring_contexts": 1280,
+    "gradient_scoring_contexts": 640,
+    "context_microbatch_size": 1,
+    "target_tokens_processed": 20232,
+    "log": [
+      {
+        "step": 1,
+        "base": 1.113883231815539,
+        "semantic": 0.0,
+        "loss": 1.113883231815539,
+        "grad_norm": 0.047499530017375946
+      },
+      {
+        "step": 2,
+        "base": 1.162570123218928,
+        "semantic": 0.0,
+        "loss": 1.162570123218928,
+        "grad_norm": 0.04777146875858307
+      },
+      {
+        "step": 3,
+        "base": 1.0587520875036716,
+        "semantic": 0.0,
+        "loss": 1.0587520875036716,
+        "grad_norm": 0.05115991458296776
+      },
+      {
+        "step": 4,
+        "base": 1.3653144549598422,
+        "semantic": 0.0,
+        "loss": 1.3653144549598422,
+        "grad_norm": 0.06110850349068642
+      },
+      {
+        "step": 5,
+        "base": 0.962715177182798,
+        "semantic": 0.0,
+        "loss": 0.962715177182798,
+        "grad_norm": 0.04676303267478943
+      },
+      {
+        "step": 6,
+        "base": 1.1254629355765156,
+        "semantic": 0.0,
+        "loss": 1.1254629355765156,
+        "grad_norm": 0.055599700659513474
+      },
+      {
+        "step": 7,
+        "base": 1.099605778347129,
+        "semantic": 0.0,
+        "loss": 1.099605778347129,
+        "grad_norm": 0.05462241917848587
+      },
+      {
+        "step": 8,
+        "base": 1.1188644083534798,
+        "semantic": 0.0,
+        "loss": 1.1188644083534798,
+        "grad_norm": 0.05290191248059273
+      },
+      {
+        "step": 9,
+        "base": 1.0582013041586489,
+        "semantic": 0.0,
+        "loss": 1.0582013041586489,
+        "grad_norm": 0.059672169387340546
+      },
+      {
+        "step": 10,
+        "base": 1.0269404513748375,
+        "semantic": 0.0,
+        "loss": 1.0269404513748375,
+        "grad_norm": 0.05181374028325081
+      },
+      {
+        "step": 11,
+        "base": 1.0490013003028122,
+        "semantic": 0.0,
+        "loss": 1.0490013003028122,
+        "grad_norm": 0.05213088169693947
+      },
+      {
+        "step": 12,
+        "base": 0.9019436719516913,
+        "semantic": 0.0,
+        "loss": 0.9019436719516913,
+        "grad_norm": 0.04163384437561035
+      },
+      {
+        "step": 13,
+        "base": 1.1805229375341248,
+        "semantic": 0.0,
+        "loss": 1.1805229375341248,
+        "grad_norm": 0.05400684103369713
+      },
+      {
+        "step": 14,
+        "base": 1.0595524854958058,
+        "semantic": 0.0,
+        "loss": 1.0595524854958058,
+        "grad_norm": 0.057911403477191925
+      },
+      {
+        "step": 15,
+        "base": 1.175091469090352,
+        "semantic": 0.0,
+        "loss": 1.175091469090352,
+        "grad_norm": 0.059529103338718414
+      },
+      {
+        "step": 16,
+        "base": 0.9137592514659958,
+        "semantic": 0.0,
+        "loss": 0.9137592514659958,
+        "grad_norm": 0.044908132404088974
+      },
+      {
+        "step": 17,
+        "base": 0.9252612936881282,
+        "semantic": 0.0,
+        "loss": 0.9252612936881282,
+        "grad_norm": 0.05160163715481758
+      },
+      {
+        "step": 18,
+        "base": 0.9826570303401639,
+        "semantic": 0.0,
+        "loss": 0.9826570303401639,
+        "grad_norm": 0.0544637106359005
+      },
+      {
+        "step": 19,
+        "base": 0.8321266690889993,
+        "semantic": 0.0,
+        "loss": 0.8321266690889993,
+        "grad_norm": 0.044074706733226776
+      },
+      {
+        "step": 20,
+        "base": 0.8913559836726035,
+        "semantic": 0.0,
+        "loss": 0.8913559836726035,
+        "grad_norm": 0.05319049209356308
+      },
+      {
+        "step": 21,
+        "base": 0.8787880810569315,
+        "semantic": 0.0,
+        "loss": 0.8787880810569315,
+        "grad_norm": 0.04758859798312187
+      },
+      {
+        "step": 22,
+        "base": 0.9661513945068976,
+        "semantic": 0.0,
+        "loss": 0.9661513945068976,
+        "grad_norm": 0.04835014417767525
+      },
+      {
+        "step": 23,
+        "base": 1.2015506112633119,
+        "semantic": 0.0,
+        "loss": 1.2015506112633119,
+        "grad_norm": 0.060838039964437485
+      },
+      {
+        "step": 24,
+        "base": 0.9425948865343674,
+        "semantic": 0.0,
+        "loss": 0.9425948865343674,
+        "grad_norm": 0.04610270634293556
+      },
+      {
+        "step": 25,
+        "base": 1.098403703314408,
+        "semantic": 0.0,
+        "loss": 1.098403703314408,
+        "grad_norm": 0.05478452518582344
+      },
+      {
+        "step": 26,
+        "base": 1.0428210713718302,
+        "semantic": 0.0,
+        "loss": 1.0428210713718302,
+        "grad_norm": 0.06973470002412796
+      },
+      {
+        "step": 27,
+        "base": 0.9090456789672225,
+        "semantic": 0.0,
+        "loss": 0.9090456789672225,
+        "grad_norm": 0.04503273591399193
+      },
+      {
+        "step": 28,
+        "base": 1.0365453715387143,
+        "semantic": 0.0,
+        "loss": 1.0365453715387143,
+        "grad_norm": 0.05224050208926201
+      },
+      {
+        "step": 29,
+        "base": 0.9388459216058255,
+        "semantic": 0.0,
+        "loss": 0.9388459216058255,
+        "grad_norm": 0.04763350635766983
+      },
+      {
+        "step": 30,
+        "base": 0.9929005173005555,
+        "semantic": 0.0,
+        "loss": 0.9929005173005555,
+        "grad_norm": 0.05043879523873329
+      },
+      {
+        "step": 31,
+        "base": 1.0759964212385964,
+        "semantic": 0.0,
+        "loss": 1.0759964212385964,
+        "grad_norm": 0.04970787093043327
+      },
+      {
+        "step": 32,
+        "base": 1.0572862228969249,
+        "semantic": 0.0,
+        "loss": 1.0572862228969249,
+        "grad_norm": 0.05646383762359619
+      },
+      {
+        "step": 33,
+        "base": 1.006395190236291,
+        "semantic": 0.0,
+        "loss": 1.006395190236291,
+        "grad_norm": 0.049175094813108444
+      },
+      {
+        "step": 34,
+        "base": 0.8349759866667259,
+        "semantic": 0.0,
+        "loss": 0.8349759866667259,
+        "grad_norm": 0.04658147320151329
+      },
+      {
+        "step": 35,
+        "base": 0.8219992607831955,
+        "semantic": 0.0,
+        "loss": 0.8219992607831955,
+        "grad_norm": 0.0423089861869812
+      },
+      {
+        "step": 36,
+        "base": 0.7825460901336064,
+        "semantic": 0.0,
+        "loss": 0.7825460901336064,
+        "grad_norm": 0.04177724942564964
+      },
+      {
+        "step": 37,
+        "base": 0.9285964232537804,
+        "semantic": 0.0,
+        "loss": 0.9285964232537804,
+        "grad_norm": 0.05076596513390541
+      },
+      {
+        "step": 38,
+        "base": 0.8032607442775528,
+        "semantic": 0.0,
+        "loss": 0.8032607442775528,
+        "grad_norm": 0.04565608128905296
+      },
+      {
+        "step": 39,
+        "base": 0.8949564049489857,
+        "semantic": 0.0,
+        "loss": 0.8949564049489857,
+        "grad_norm": 0.04994328320026398
+      },
+      {
+        "step": 40,
+        "base": 0.823715065687064,
+        "semantic": 0.0,
+        "loss": 0.823715065687064,
+        "grad_norm": 0.04188629984855652
+      },
+      {
+        "step": 41,
+        "base": 0.9578087070608527,
+        "semantic": 0.0,
+        "loss": 0.9578087070608527,
+        "grad_norm": 0.05402591824531555
+      },
+      {
+        "step": 42,
+        "base": 0.90564358048141,
+        "semantic": 0.0,
+        "loss": 0.90564358048141,
+        "grad_norm": 0.0516243651509285
+      },
+      {
+        "step": 43,
+        "base": 0.9024263373779409,
+        "semantic": 0.0,
+        "loss": 0.9024263373779409,
+        "grad_norm": 0.04806498810648918
+      },
+      {
+        "step": 44,
+        "base": 0.8353526980650645,
+        "semantic": 0.0,
+        "loss": 0.8353526980650645,
+        "grad_norm": 0.04158838838338852
+      },
+      {
+        "step": 45,
+        "base": 0.7786476998727083,
+        "semantic": 0.0,
+        "loss": 0.7786476998727083,
+        "grad_norm": 0.04525712504982948
+      },
+      {
+        "step": 46,
+        "base": 0.8607415606386413,
+        "semantic": 0.0,
+        "loss": 0.8607415606386413,
+        "grad_norm": 0.047995105385780334
+      },
+      {
+        "step": 47,
+        "base": 0.8233945595777847,
+        "semantic": 0.0,
+        "loss": 0.8233945595777847,
+        "grad_norm": 0.04856044426560402
+      },
+      {
+        "step": 48,
+        "base": 0.8230751024134326,
+        "semantic": 0.0,
+        "loss": 0.8230751024134326,
+        "grad_norm": 0.04532317444682121
+      },
+      {
+        "step": 49,
+        "base": 0.8369576895498556,
+        "semantic": 0.0,
+        "loss": 0.8369576895498556,
+        "grad_norm": 0.045481301844120026
+      },
+      {
+        "step": 50,
+        "base": 0.7973096138901181,
+        "semantic": 0.0,
+        "loss": 0.7973096138901181,
+        "grad_norm": 0.0469491109251976
+      },
+      {
+        "step": 51,
+        "base": 0.8275578090408009,
+        "semantic": 0.0,
+        "loss": 0.8275578090408009,
+        "grad_norm": 0.048203032463788986
+      },
+      {
+        "step": 52,
+        "base": 0.7907603795312423,
+        "semantic": 0.0,
+        "loss": 0.7907603795312423,
+        "grad_norm": 0.04856395721435547
+      },
+      {
+        "step": 53,
+        "base": 0.9647301003718988,
+        "semantic": 0.0,
+        "loss": 0.9647301003718988,
+        "grad_norm": 0.057467881590127945
+      },
+      {
+        "step": 54,
+        "base": 0.7019158683982891,
+        "semantic": 0.0,
+        "loss": 0.7019158683982891,
+        "grad_norm": 0.04295182600617409
+      },
+      {
+        "step": 55,
+        "base": 0.9082740896304662,
+        "semantic": 0.0,
+        "loss": 0.9082740896304662,
+        "grad_norm": 0.0486363060772419
+      },
+      {
+        "step": 56,
+        "base": 0.7256432678362336,
+        "semantic": 0.0,
+        "loss": 0.7256432678362336,
+        "grad_norm": 0.04630841687321663
+      },
+      {
+        "step": 57,
+        "base": 0.6800163133213153,
+        "semantic": 0.0,
+        "loss": 0.6800163133213153,
+        "grad_norm": 0.039718832820653915
+      },
+      {
+        "step": 58,
+        "base": 0.7118899521452409,
+        "semantic": 0.0,
+        "loss": 0.7118899521452409,
+        "grad_norm": 0.04246346652507782
+      },
+      {
+        "step": 59,
+        "base": 0.6275761492850243,
+        "semantic": 0.0,
+        "loss": 0.6275761492850243,
+        "grad_norm": 0.038912974298000336
+      },
+      {
+        "step": 60,
+        "base": 0.7039344739168882,
+        "semantic": 0.0,
+        "loss": 0.7039344739168882,
+        "grad_norm": 0.04414287582039833
+      },
+      {
+        "step": 61,
+        "base": 0.7786906326226808,
+        "semantic": 0.0,
+        "loss": 0.7786906326226808,
+        "grad_norm": 0.04624544456601143
+      },
+      {
+        "step": 62,
+        "base": 0.6994790239580746,
+        "semantic": 0.0,
+        "loss": 0.6994790239580746,
+        "grad_norm": 0.04051393270492554
+      },
+      {
+        "step": 63,
+        "base": 0.6117389956045718,
+        "semantic": 0.0,
+        "loss": 0.6117389956045718,
+        "grad_norm": 0.036519188433885574
+      },
+      {
+        "step": 64,
+        "base": 0.6634513181906847,
+        "semantic": 0.0,
+        "loss": 0.6634513181906847,
+        "grad_norm": 0.03725770488381386
+      },
+      {
+        "step": 65,
+        "base": 0.7162099812169709,
+        "semantic": 0.0,
+        "loss": 0.7162099812169709,
+        "grad_norm": 0.04901275038719177
+      },
+      {
+        "step": 66,
+        "base": 0.6373354051321272,
+        "semantic": 0.0,
+        "loss": 0.6373354051321272,
+        "grad_norm": 0.038027323782444
+      },
+      {
+        "step": 67,
+        "base": 0.7291782351165284,
+        "semantic": 0.0,
+        "loss": 0.7291782351165284,
+        "grad_norm": 0.04235846549272537
+      },
+      {
+        "step": 68,
+        "base": 0.7466489903388485,
+        "semantic": 0.0,
+        "loss": 0.7466489903388485,
+        "grad_norm": 0.0434202216565609
+      },
+      {
+        "step": 69,
+        "base": 0.7885248957154078,
+        "semantic": 0.0,
+        "loss": 0.7885248957154078,
+        "grad_norm": 0.05192289873957634
+      },
+      {
+        "step": 70,
+        "base": 0.6341030193226678,
+        "semantic": 0.0,
+        "loss": 0.6341030193226678,
+        "grad_norm": 0.03716746345162392
+      },
+      {
+        "step": 71,
+        "base": 0.6376197805257355,
+        "semantic": 0.0,
+        "loss": 0.6376197805257355,
+        "grad_norm": 0.03811505436897278
+      },
+      {
+        "step": 72,
+        "base": 0.7056829770406088,
+        "semantic": 0.0,
+        "loss": 0.7056829770406088,
+        "grad_norm": 0.0398939773440361
+      },
+      {
+        "step": 73,
+        "base": 0.7231178117234532,
+        "semantic": 0.0,
+        "loss": 0.7231178117234532,
+        "grad_norm": 0.04172926023602486
+      },
+      {
+        "step": 74,
+        "base": 0.5893002883593241,
+        "semantic": 0.0,
+        "loss": 0.5893002883593241,
+        "grad_norm": 0.034734636545181274
+      },
+      {
+        "step": 75,
+        "base": 0.5953478829728232,
+        "semantic": 0.0,
+        "loss": 0.5953478829728232,
+        "grad_norm": 0.04167355224490166
+      },
+      {
+        "step": 76,
+        "base": 0.7295474807421367,
+        "semantic": 0.0,
+        "loss": 0.7295474807421367,
+        "grad_norm": 0.04267951473593712
+      },
+      {
+        "step": 77,
+        "base": 0.7499296510728394,
+        "semantic": 0.0,
+        "loss": 0.7499296510728394,
+        "grad_norm": 0.04190407693386078
+      },
+      {
+        "step": 78,
+        "base": 0.7370535048042856,
+        "semantic": 0.0,
+        "loss": 0.7370535048042856,
+        "grad_norm": 0.04506116360425949
+      },
+      {
+        "step": 79,
+        "base": 0.6401213486989339,
+        "semantic": 0.0,
+        "loss": 0.6401213486989339,
+        "grad_norm": 0.03733031451702118
+      },
+      {
+        "step": 80,
+        "base": 0.639753723806805,
+        "semantic": 0.0,
+        "loss": 0.639753723806805,
+        "grad_norm": 0.033182092010974884
+      }
+    ],
+    "teacher_consistent_counts": {
+      "polarity": 31,
+      "time": 29
+    },
+    "teacher_cache_seconds": 1.3751018280017888,
+    "teacher_cache_contexts": 512,
+    "recovered_from_step": 0
+  },
+  "quantization_runtime": "packed reference runtime",
+  "semantic_success": "Requires blinded human annotations; likelihood/chrF are secondary."
+}

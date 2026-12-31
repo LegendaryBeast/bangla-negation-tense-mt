@@ -1,0 +1,93 @@
+{
+  "variant": "q4",
+  "seed": 42,
+  "split": "dev",
+  "config": {
+    "model_id": "facebook/nllb-200-distilled-600M",
+    "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "src_lang": "eng_Latn",
+    "tgt_lang": "ben_Beng",
+    "split_seed": 42,
+    "train_fraction": 0.7,
+    "dev_fraction": 0.15,
+    "groups": [
+      "polarity",
+      "time"
+    ],
+    "target_contrasts": {
+      "train": 64,
+      "dev": 24,
+      "test": 48
+    },
+    "review_multiplier": 3,
+    "group_size": 128,
+    "max_source_tokens": 96,
+    "max_target_tokens": 96,
+    "max_new_tokens": 96,
+    "num_beams": 1,
+    "steps": 80,
+    "learning_rate": 0.002,
+    "top_k": 32,
+    "semantic_weight": 1.0,
+    "contrast_weight": 0.1,
+    "retention": 0.8,
+    "minimum_margin": 0.02,
+    "gradient_checkpointing": true,
+    "training_seed": 42,
+    "context_microbatch_size": 1,
+    "resume_inference": true,
+    "save_every": 5,
+    "weight_bits": 3
+  },
+  "resolved_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "data_sha256": "75088ca9efbae65e7532d2c7881b5b072c679983604397cfc436590dc1c66f58",
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "numpy": "2.5.3",
+    "safetensors": "0.8.0",
+    "sacrebleu": "2.6.0",
+    "sentencepiece": "0.2.2"
+  },
+  "device": "cuda:0",
+  "dtype": "torch.float16",
+  "gpu": "NVIDIA GeForce RTX 4080",
+  "automatic_metrics": {
+    "chrf_plus_plus": 45.07232223070911,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "items": 48,
+    "cap_reached": 0
+  },
+  "performance": {
+    "resident_tensor_bytes": 711372800,
+    "total_seconds": 5.425192455011711,
+    "mean_sentence_seconds": 0.11302484281274398,
+    "lexical_tokens_per_second": 121.47034514715247,
+    "peak_cuda_allocated_bytes": 745368576,
+    "peak_cuda_reserved_bytes": 763363328,
+    "batch_size": 1,
+    "warmup_sentences": 2,
+    "timing": "tokenization, generation, and device synchronization"
+  },
+  "pair_ranking_accuracy": 0.9583333333333334,
+  "calibration": {
+    "method": "gptq",
+    "damp": 0.01,
+    "block_size": "group_size",
+    "act_order": false,
+    "sequential": "transformer blocks (encoder, then decoder)",
+    "calibration_contexts": 240,
+    "blocks": 24,
+    "layers": 192,
+    "teacher_consistent_counts": {
+      "polarity": 31,
+      "time": 29
+    },
+    "teacher_cache_seconds": 1.3751018280017888,
+    "seconds": 72.76439858099911
+  },
+  "quantization_runtime": "packed reference runtime",
+  "semantic_success": "Requires blinded human annotations; likelihood/chrF are secondary."
+}

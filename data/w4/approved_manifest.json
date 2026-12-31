@@ -1,0 +1,56 @@
+{
+  "config": {
+    "model_id": "facebook/nllb-200-distilled-600M",
+    "revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "src_lang": "eng_Latn",
+    "tgt_lang": "ben_Beng",
+    "split_seed": 42,
+    "train_fraction": 0.7,
+    "dev_fraction": 0.15,
+    "groups": [
+      "polarity",
+      "time"
+    ],
+    "target_contrasts": {
+      "train": 64,
+      "dev": 24,
+      "test": 48
+    },
+    "review_multiplier": 3,
+    "group_size": 128,
+    "max_source_tokens": 96,
+    "max_target_tokens": 96,
+    "max_new_tokens": 96,
+    "num_beams": 1,
+    "steps": 80,
+    "learning_rate": 0.002,
+    "top_k": 32,
+    "semantic_weight": 1.0,
+    "contrast_weight": 0.1,
+    "retention": 0.8,
+    "minimum_margin": 0.02,
+    "gradient_checkpointing": true,
+    "training_seed": 42,
+    "context_microbatch_size": 1,
+    "resume_inference": true,
+    "save_every": 5
+  },
+  "counts": {
+    "train": 64,
+    "dev": 24,
+    "test": 48
+  },
+  "family_counts": {
+    "train": 56,
+    "dev": 23,
+    "test": 32
+  },
+  "frozen_sha256": {
+    "train.jsonl": "4556c1dc5e562c28c29ec2916507e74f83d0923f1712796e0f90985526336c0d",
+    "train_items.jsonl": "3c169ae66b3629a637c653006eb91d30b77065941d9ce48e30478e48ef212e6b",
+    "dev.jsonl": "204446721d10397e453f4f8d5018ed3d360f250cdbd806874a1d07ba35161841",
+    "dev_items.jsonl": "75088ca9efbae65e7532d2c7881b5b072c679983604397cfc436590dc1c66f58",
+    "test.jsonl": "2b7f73477063fa0681adf3e02b345aaf2add11a5c9c2c1b0efadf3233309c511",
+    "test_items.jsonl": "99a1ece7303184a91e22e437758fb6a63fe09bb47c5e6e7cdb9451c2c76d499c"
+  }
+}
